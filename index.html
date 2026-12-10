@@ -109,7 +109,7 @@
     <textarea id="editor" placeholder="静かに、言葉を置いてください..."></textarea>
     
     <div class="notice">
-        ※10秒間に30文字を超えると、言葉が冷めるまで入力できません。
+        ※10秒間に30回の入力を超えると、言葉が冷めるまで入力できません。
     </div>
 </div>
 
@@ -119,15 +119,15 @@
     const currentCountLabel = document.getElementById('current-count');
     const gaugeLabel = document.getElementById('gauge-label');
 
-    let inputHistory = []; // 入力されたタイムスタンプを記録
-    const LIMIT_CHARS = 30;
+    let inputHistory = []; // input イベント発生時刻の記録（直近10秒分）
+    const LIMIT_CHARS = 30; // 10秒あたりの input イベント上限（文字数ではない）
     const TIME_WINDOW = 10000; // 10秒
 
     // 監視タイマー
     setInterval(updateStatus, 100);
 
     editor.addEventListener('input', (e) => {
-        // 文字が増えた場合のみカウント（削除は制限しない）
+        // 各 input イベントを1回としてカウント（削除・貼り付けも含む）
         const now = Date.now();
         inputHistory.push(now);
         updateStatus();
